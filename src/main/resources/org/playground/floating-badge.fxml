@@ -14,5 +14,8 @@
         <StackPane.margin>
             <Insets top="10" right="10"/>
         </StackPane.margin>
+        <tooltip>
+            <Tooltip text="Unread notifications"/>
+        </tooltip>
     </Label>
 </StackPane>

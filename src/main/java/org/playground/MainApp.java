@@ -3,6 +3,7 @@ package org.playground;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
+import javafx.scene.image.Image;
 import javafx.stage.Stage;
 
 import java.util.Objects;
@@ -34,6 +35,11 @@ public class MainApp extends Application {
         ).toExternalForm());
         stage.setTitle("Hello JavaFX");
         stage.setScene(scene);
+        // Add application icons (multiple sizes recommended)
+        stage.getIcons().addAll(
+                new Image(Objects.requireNonNull(MainApp.class.getResourceAsStream("icons/app-128.png")))
+        );
+
         stage.show();
     }
 

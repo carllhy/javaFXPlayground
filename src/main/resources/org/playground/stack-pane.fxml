@@ -4,24 +4,48 @@
 <?import javafx.scene.layout.*?>
 <VBox xmlns="http://javafx.com/javafx/24" xmlns:fx="http://javafx.com/fxml/1"
       fx:controller="org.playground.StackPaneController"
-      spacing="8" alignment="CENTER">
+      spacing="8" alignment="CENTER" fillWidth="true">
     <padding>
         <Insets top="20" right="20" bottom="20" left="20"/>
     </padding>
 
     <!-- Manual controls -->
     <HBox spacing="8" alignment="CENTER">
-        <Button text="+1" onAction="#addOne"/>
-        <Button text="-1" onAction="#removeOne"/>
+        <Button text="+1" onAction="#addOne" maxWidth="Infinity">
+            <tooltip>
+                <Tooltip text="Add 1 notification"/>
+            </tooltip>
+        </Button>
+        <Button text="-1" onAction="#removeOne" maxWidth="Infinity">
+            <tooltip>
+                <Tooltip text="Remove 1 notification"/>
+            </tooltip>
+        </Button>
     </HBox>
     <HBox spacing="8" alignment="CENTER">
-        <Button text="+90" onAction="#addNinety"/>
-        <Button text="-90" onAction="#removeNinety"/>
+        <Button text="+90" onAction="#addNinety" maxWidth="Infinity">
+            <tooltip>
+                <Tooltip text="Add 90 notifications"/>
+            </tooltip>
+        </Button>
+        <Button text="-90" onAction="#removeNinety" maxWidth="Infinity">
+            <tooltip>
+                <Tooltip text="Remove 90 notifications"/>
+            </tooltip>
+        </Button>
     </HBox>
 
     <!-- Live updates simulator -->
     <HBox spacing="8" alignment="CENTER">
-        <ToggleButton fx:id="simulateToggle" text="Simulate" onAction="#toggleSimulation"/>
-        <Button text="Reset" onAction="#resetCount"/>
+        <ToggleButton fx:id="simulateToggle" text="Simulate" onAction="#toggleSimulation" maxWidth="Infinity">
+            <tooltip>
+                <Tooltip text="Toggle live notifications simulation (1s tick)"/>
+            </tooltip>
+        </ToggleButton>
+        <Button text="Reset" onAction="#resetCount" maxWidth="Infinity">
+            <tooltip>
+                <Tooltip text="Reset notifications count to 0"/>
+            </tooltip>
+        </Button>
     </HBox>
 </VBox>

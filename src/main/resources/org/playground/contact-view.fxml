@@ -18,17 +18,33 @@
 
         <HBox spacing="8" alignment="CENTER_LEFT">
             <Label text="Name:" minWidth="90"/>
-            <TextField fx:id="nameField" promptText="Type your name" HBox.hgrow="ALWAYS"/>
+            <TextField fx:id="nameField" promptText="Type your name" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+                <tooltip>
+                    <Tooltip text="Enter your full name"/>
+                </tooltip>
+            </TextField>
         </HBox>
 
         <HBox spacing="8" alignment="CENTER_LEFT">
             <Label text="Email:" minWidth="90"/>
-            <TextField fx:id="emailField" promptText="you@example.com" HBox.hgrow="ALWAYS"/>
+            <TextField fx:id="emailField" promptText="you@example.com" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+                <tooltip>
+                    <Tooltip text="We'll use this to contact you"/>
+                </tooltip>
+            </TextField>
         </HBox>
 
-        <CheckBox fx:id="subscribeCheck" text="Subscribe to newsletter"/>
+        <CheckBox fx:id="subscribeCheck" text="Subscribe to newsletter">
+            <tooltip>
+                <Tooltip text="Receive occasional updates"/>
+            </tooltip>
+        </CheckBox>
 
-        <Button text="Submit" onAction="#submit" maxWidth="Infinity"/>
+        <Button text="Submit" onAction="#submit" maxWidth="Infinity">
+            <tooltip>
+                <Tooltip text="Validate and submit the form"/>
+            </tooltip>
+        </Button>
 
         <Label fx:id="messageLabel"/>
     </VBox>
