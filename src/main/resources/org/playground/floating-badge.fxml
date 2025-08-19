@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<StackPane xmlns="http://javafx.com/javafx/24" xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="org.playground.FloatingBadgeController"
+           pickOnBounds="false" mouseTransparent="true">
+    <!-- Anchor the badge to the top-right of the window -->
+    <Label fx:id="badgeLabel"
+           text="0"
+           styleClass="badge"
+           mouseTransparent="true"
+           StackPane.alignment="TOP_RIGHT">
+        <StackPane.margin>
+            <Insets top="10" right="10"/>
+        </StackPane.margin>
+    </Label>
+</StackPane>

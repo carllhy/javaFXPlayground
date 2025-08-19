@@ -13,8 +13,9 @@ public class MainApp extends Application {
     public void start(Stage stage) throws Exception {
         // "hello-view.fxml"
         // "contact-view.fxml"
-         final String fxmlName = "vbox-hbox.fxml";
-        // final String fxmlName = "grid-pane.fxml";
+        final String fxmlName = "contact-view.fxml";
+//         final String fxmlName = "vbox-hbox.fxml";
+//         final String fxmlName = "grid-pane.fxml";
 //        final String fxmlName = "stack-pane.fxml";
 
         var fxmlUrl = Objects.requireNonNull(
@@ -26,7 +27,11 @@ public class MainApp extends Application {
         FXMLLoader fxmlLoader = new FXMLLoader(fxmlUrl);
 
 
-        Scene scene = new Scene(fxmlLoader.load(), 400, 240);
+        Scene scene = new Scene(fxmlLoader.load(), 400, 340);
+        scene.getStylesheets().add(Objects.requireNonNull(
+                MainApp.class.getResource("app.css"),
+                "Stylesheet 'app.css' not found in resources folder"
+        ).toExternalForm());
         stage.setTitle("Hello JavaFX");
         stage.setScene(scene);
         stage.show();

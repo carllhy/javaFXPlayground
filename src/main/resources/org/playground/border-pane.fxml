@@ -4,7 +4,7 @@
 <BorderPane xmlns="http://javafx.com/javafx/24" xmlns:fx="http://javafx.com/fxml/1" prefWidth="600" prefHeight="400">
     <top>
         <HBox spacing="8" padding="10">
-            <Label text="My App" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+            <Label text="My App" styleClass="app-title"/>
             <Region HBox.hgrow="ALWAYS"/>
             <Button text="Help"/>
         </HBox>

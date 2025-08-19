@@ -2,22 +2,26 @@
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
-<StackPane xmlns="http://javafx.com/javafx/24" xmlns:fx="http://javafx.com/fxml/1">
+<VBox xmlns="http://javafx.com/javafx/24" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="org.playground.StackPaneController"
+      spacing="8" alignment="CENTER">
     <padding>
         <Insets top="20" right="20" bottom="20" left="20"/>
     </padding>
 
-    <!-- Inner StackPane to overlay the badge on top of the button -->
-    <StackPane>
-        <Button text="Notifications"/>
+    <!-- Manual controls -->
+    <HBox spacing="8" alignment="CENTER">
+        <Button text="+1" onAction="#addOne"/>
+        <Button text="-1" onAction="#removeOne"/>
+    </HBox>
+    <HBox spacing="8" alignment="CENTER">
+        <Button text="+90" onAction="#addNinety"/>
+        <Button text="-90" onAction="#removeNinety"/>
+    </HBox>
 
-        <Label text="3"
-               mouseTransparent="true"
-               style="-fx-background-color: crimson; -fx-text-fill: white; -fx-padding: 2 6; -fx-background-radius: 12;"
-               StackPane.alignment="TOP_RIGHT">
-            <StackPane.margin>
-                <Insets top="5" right="5" bottom="0" left="0"/>
-            </StackPane.margin>
-        </Label>
-    </StackPane>
-</StackPane>
+    <!-- Live updates simulator -->
+    <HBox spacing="8" alignment="CENTER">
+        <ToggleButton fx:id="simulateToggle" text="Simulate" onAction="#toggleSimulation"/>
+        <Button text="Reset" onAction="#resetCount"/>
+    </HBox>
+</VBox>

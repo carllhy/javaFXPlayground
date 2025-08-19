@@ -10,7 +10,7 @@
     <padding>
         <Insets top="20" right="20" bottom="20" left="20"/>
     </padding>
-    <Label text="Contact form" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+    <Label text="Contact form" styleClass="heading"/>
 
     <HBox spacing="8" alignment="CENTER_LEFT">
         <Label text="Name:" minWidth="90"/>
@@ -26,5 +26,5 @@
 
     <Button text="Submit" onAction="#submit" maxWidth="Infinity"/>
 
-    <Label fx:id="messageLabel" style="-fx-font-size: 14px;"/>
+    <Label fx:id="messageLabel" styleClass="emphasis"/>
 </VBox>

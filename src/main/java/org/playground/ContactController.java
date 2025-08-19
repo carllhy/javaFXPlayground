@@ -12,12 +12,23 @@ public class ContactController {
     @FXML private CheckBox subscribeCheck;
     @FXML private Label messageLabel;
 
+    // Controllers from included FXMLs
+    @FXML private StackPaneController badgeBoxController;
+    @FXML private FloatingBadgeController floatingBadgeController;
+
+
     @FXML
     private void initialize() {
         // Clear message when user edits fields
         nameField.textProperty().addListener((obs, o, n) -> clearMessage());
         emailField.textProperty().addListener((obs, o, n) -> clearMessage());
         subscribeCheck.selectedProperty().addListener((obs, o, n) -> clearMessage());
+        // Keep floating overlay badge in sync with the in-content badge
+        if (badgeBoxController != null && floatingBadgeController != null) {
+            floatingBadgeController.notificationsCountProperty()
+                    .bindBidirectional(badgeBoxController.notificationsCountProperty());
+        }
+
     }
 
     @FXML
@@ -51,17 +62,20 @@ public class ContactController {
 
     private void showError(String msg) {
         messageLabel.setText(msg);
-        messageLabel.setStyle("-fx-text-fill: crimson; -fx-font-weight: normal;");
+        messageLabel.getStyleClass().removeAll("message-success", "message-error");
+        messageLabel.getStyleClass().add("message-error");
     }
 
     private void showSuccess(String msg) {
         messageLabel.setText(msg);
-        messageLabel.setStyle("-fx-text-fill: #2e7d32; -fx-font-weight: bold;");
+        messageLabel.getStyleClass().removeAll("message-success", "message-error");
+        messageLabel.getStyleClass().add("message-success");
     }
 
     private void clearMessage() {
         messageLabel.setText("");
-        messageLabel.setStyle("-fx-text-fill: inherit;");
+        messageLabel.getStyleClass().removeAll("message-success", "message-error");
     }
+
 
 }

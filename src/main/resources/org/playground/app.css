@@ -1,0 +1,37 @@
+/* CSS */
+.badge {
+    -fx-background-color: crimson;
+    -fx-text-fill: white;
+    -fx-padding: 2 6;
+    -fx-background-radius: 12;
+    -fx-font-weight: bold;
+    -fx-font-size: 11px;
+    -fx-alignment: center;
+}
+/* Reusable headings */
+.heading {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+}
+
+/* App title in top bar */
+.app-title {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+}
+
+/* Message styles */
+.message-success {
+    -fx-text-fill: #2e7d32;
+    -fx-font-weight: bold;
+}
+.message-error {
+    -fx-text-fill: crimson;
+    -fx-font-weight: normal;
+}
+/* Emphasized label used in hello view */
+.emphasis {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+}
+
