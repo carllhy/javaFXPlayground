@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.collections.FXCollections?>
+<?import java.lang.String?>
+<GridPane hgap="10" vgap="10" alignment="CENTER"
+          xmlns="http://javafx.com/javafx/24" xmlns:fx="http://javafx.com/fxml/1">
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+    <columnConstraints>
+        <ColumnConstraints halignment="RIGHT" minWidth="100"/>
+        <ColumnConstraints hgrow="ALWAYS"/>
+    </columnConstraints>
+
+    <Label text="First name:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+    <TextField promptText="Jane" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+    <Label text="Last name:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+    <TextField promptText="Doe" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+    <Label text="Country:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+    <ComboBox GridPane.rowIndex="2" GridPane.columnIndex="1">
+        <items>
+            <FXCollections fx:factory="observableArrayList">
+                <String fx:value="France"/>
+                <String fx:value="USA"/>
+                <String fx:value="Japan"/>
+            </FXCollections>
+        </items>
+    </ComboBox>
+
+    <Button text="Submit" GridPane.rowIndex="3" GridPane.columnIndex="1" maxWidth="Infinity"/>
+</GridPane>

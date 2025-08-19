@@ -11,11 +11,18 @@ public class MainApp extends Application {
 
     @Override
     public void start(Stage stage) throws Exception {
+        // "hello-view.fxml"
+        // "contact-view.fxml"
+         final String fxmlName = "vbox-hbox.fxml";
+        // final String fxmlName = "grid-pane.fxml";
+//        final String fxmlName = "stack-pane.fxml";
+
         var fxmlUrl = Objects.requireNonNull(
-                MainApp.class.getResource("hello-view.fxml"),
-                "FXML '/org/playground/hello-view.fxml' not found on the classpath. " +
-                        "Ensure it is located at src/main/resources/org/playground/hello-view.fxml"
+                MainApp.class.getResource(fxmlName),
+                "FXML '/org/playground/" + fxmlName + "' not found on the classpath. " +
+                        "Ensure it is located at src/main/resources/org/playground/" + fxmlName
         );
+
         FXMLLoader fxmlLoader = new FXMLLoader(fxmlUrl);
 
 

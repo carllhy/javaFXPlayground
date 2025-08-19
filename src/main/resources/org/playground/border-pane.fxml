@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<BorderPane xmlns="http://javafx.com/javafx/24" xmlns:fx="http://javafx.com/fxml/1" prefWidth="600" prefHeight="400">
+    <top>
+        <HBox spacing="8" padding="10">
+            <Label text="My App" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="Help"/>
+        </HBox>
+    </top>
+    <left>
+        <VBox spacing="6" padding="10">
+            <Button text="Dashboard" maxWidth="Infinity"/>
+            <Button text="Reports" maxWidth="Infinity"/>
+            <Button text="Settings" maxWidth="Infinity"/>
+        </VBox>
+    </left>
+    <center>
+        <StackPane>
+            <Label text="Content goes here"/>
+        </StackPane>
+    </center>
+    <bottom>
+        <HBox spacing="8" padding="10">
+            <Label text="Status: Ready"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <ProgressBar progress="0.35" prefWidth="150"/>
+        </HBox>
+    </bottom>
+</BorderPane>
