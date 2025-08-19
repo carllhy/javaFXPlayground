@@ -1,82 +1,92 @@
 package org.playground;
 
 import javafx.application.Platform;
+import javafx.concurrent.Task;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
+import javafx.scene.Parent;
 import javafx.scene.control.Label;
 import javafx.scene.control.ProgressIndicator;
-import javafx.scene.input.KeyCode;
-import javafx.scene.input.KeyCodeCombination;
-import javafx.scene.input.KeyCombination;
 import javafx.scene.layout.StackPane;
+
+import java.net.URL;
+import java.util.Objects;
 
 public class ShellController {
 
     @FXML private StackPane centerHost;
+    @FXML private ProgressIndicator centerBusy;
     @FXML private Label statusLabel;
-    @FXML private ProgressIndicator busy;
+
+    private final AppData appData = new AppData();
 
     @FXML
     private void initialize() {
-        // Load default view
-        showHome();
-
-        // Register keyboard shortcuts after scene is ready
-        Platform.runLater(() -> {
-            var scene = centerHost.getScene();
-            if (scene != null) {
-                scene.getAccelerators().put(new KeyCodeCombination(KeyCode.DIGIT1, KeyCombination.CONTROL_DOWN), this::showHome);
-                scene.getAccelerators().put(new KeyCodeCombination(KeyCode.DIGIT2, KeyCombination.CONTROL_DOWN), this::showReports);
-                scene.getAccelerators().put(new KeyCodeCombination(KeyCode.DIGIT3, KeyCombination.CONTROL_DOWN), this::showSettings);
-            }
-        });
+        loadCenterView("home.fxml", "Ready");
     }
 
-    @FXML
-    public void showHome() {
-        loadIntoCenter("home.fxml");
-        setStatus("Home loaded");
-    }
-
-    @FXML
-    public void showReports() {
-        loadIntoCenter("reports.fxml");
-        setStatus("Reports loaded");
-    }
-
-    @FXML
-    public void showSettings() {
-        loadIntoCenter("settings.fxml");
-        setStatus("Settings loaded");
-    }
+    @FXML private void showHome()     { loadCenterView("home.fxml", "Home loaded"); }
+    @FXML private void showReports()  { loadCenterView("reports.fxml", "Reports loaded"); }
+    @FXML private void showSettings() { loadCenterView("settings.fxml", "Settings loaded"); }
 
     @FXML
     private void showHelp() {
-        setStatus("Press Ctrl+1/2/3 to switch views");
+        statusLabel.setText("Help: Switch between views using the buttons on the left.");
     }
 
-    private void loadIntoCenter(String fxml) {
+    private void loadCenterView(String resourceName, String successStatus) {
         setBusy(true);
-        Platform.runLater(() -> {
-            try {
-                FXMLLoader loader = new FXMLLoader(getClass().getResource(fxml));
-                Node view = loader.load();
-                centerHost.getChildren().setAll(view);
-            } catch (Exception e) {
-                setStatus("Failed to load " + fxml);
-                e.printStackTrace();
-            } finally {
-                setBusy(false);
+        statusLabel.setText("Loading...");
+
+        Task<Parent> loadTask = new Task<>() {
+            @Override
+            protected Parent call() throws Exception {
+                URL url = Objects.requireNonNull(
+                        ShellController.class.getResource(resourceName),
+                        "FXML '" + resourceName + "' not found under /org/playground/"
+                );
+                FXMLLoader loader = new FXMLLoader(url);
+                Parent root = loader.load();
+
+                Object childController = loader.getController();
+                if (childController instanceof ReceivesData<?> rd) {
+                    // Type-safe cast path for our AppData
+                    @SuppressWarnings("unchecked")
+                    ReceivesData<AppData> receiver = (ReceivesData<AppData>) rd;
+                    // Inject data on FX thread (safe for controllers touching UI)
+                    Platform.runLater(() -> receiver.setData(appData));
+                }
+
+                return root;
             }
+        };
+
+        loadTask.setOnSucceeded(e -> {
+            centerHost.getChildren().setAll(loadTask.getValue(), centerBusy);
+            setBusy(false);
+            statusLabel.setText(successStatus);
         });
+        loadTask.setOnFailed(e -> {
+            setBusy(false);
+            Throwable ex = loadTask.getException();
+            Label error = new Label("Error loading view: " + (ex != null ? ex.getMessage() : "Unknown error"));
+            error.getStyleClass().add("error-text");
+            centerHost.getChildren().setAll(error, centerBusy);
+            statusLabel.setText("Failed to load: " + resourceName);
+        });
+
+        Thread t = new Thread(loadTask, "load-" + resourceName);
+        t.setDaemon(true);
+        t.start();
     }
 
     private void setBusy(boolean value) {
-        busy.setVisible(value);
-    }
-
-    private void setStatus(String msg) {
-        statusLabel.setText(msg);
+        if (!Platform.isFxApplicationThread()) {
+            Platform.runLater(() -> setBusy(value));
+            return;
+        }
+        centerBusy.setVisible(value);
+        centerBusy.setManaged(value);
     }
 }

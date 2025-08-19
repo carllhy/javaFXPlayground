@@ -33,8 +33,11 @@
             <padding>
                 <Insets topRightBottomLeft="10"/>
             </padding>
-            <!-- A placeholder while the first view loads -->
+            <!-- Content placeholder -->
             <Label text="Loading..." />
+            <!-- Busy overlay shown during view switches -->
+            <ProgressIndicator fx:id="centerBusy" visible="false" managed="false" maxWidth="48" maxHeight="48"
+                               StackPane.alignment="CENTER"/>
         </StackPane>
     </center>
 
