@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<BorderPane xmlns="http://javafx.com/javafx/24" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="org.playground.ShellController" prefWidth="900" prefHeight="600">
+    <top>
+        <HBox spacing="8">
+            <padding>
+                <Insets topRightBottomLeft="10"/>
+            </padding>
+            <Label text="Multi-pane App" styleClass="app-title"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="Help" onAction="#showHelp">
+                <tooltip><Tooltip text="Show help"/></tooltip>
+            </Button>
+        </HBox>
+    </top>
+
+    <left>
+        <VBox spacing="6">
+            <padding>
+                <Insets topRightBottomLeft="10"/>
+            </padding>
+            <Button text="Home"    onAction="#showHome"    maxWidth="Infinity"/>
+            <Button text="Reports" onAction="#showReports" maxWidth="Infinity"/>
+            <Button text="Settings" onAction="#showSettings" maxWidth="Infinity"/>
+        </VBox>
+    </left>
+
+    <center>
+        <StackPane fx:id="centerHost">
+            <padding>
+                <Insets topRightBottomLeft="10"/>
+            </padding>
+            <!-- A placeholder while the first view loads -->
+            <Label text="Loading..." />
+        </StackPane>
+    </center>
+
+    <bottom>
+        <HBox spacing="8" alignment="CENTER_LEFT">
+            <padding>
+                <Insets topRightBottomLeft="10"/>
+            </padding>
+            <Label text="Status:"/>
+            <Label fx:id="statusLabel"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <ProgressIndicator fx:id="busy" visible="false" prefWidth="24" prefHeight="24"/>
+        </HBox>
+    </bottom>
+</BorderPane>

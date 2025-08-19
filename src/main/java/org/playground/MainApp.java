@@ -3,8 +3,8 @@ package org.playground;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
-import javafx.scene.image.Image;
 import javafx.stage.Stage;
+import javafx.scene.image.Image;
 
 import java.util.Objects;
 
@@ -12,12 +12,7 @@ public class MainApp extends Application {
 
     @Override
     public void start(Stage stage) throws Exception {
-        // "hello-view.fxml"
-        // "contact-view.fxml"
-        final String fxmlName = "contact-view.fxml";
-//         final String fxmlName = "vbox-hbox.fxml";
-//         final String fxmlName = "grid-pane.fxml";
-//        final String fxmlName = "stack-pane.fxml";
+        final String fxmlName = "shell.fxml";
 
         var fxmlUrl = Objects.requireNonNull(
                 MainApp.class.getResource(fxmlName),
@@ -27,19 +22,19 @@ public class MainApp extends Application {
 
         FXMLLoader fxmlLoader = new FXMLLoader(fxmlUrl);
 
-
-        Scene scene = new Scene(fxmlLoader.load(), 400, 340);
+        Scene scene = new Scene(fxmlLoader.load(), 900, 600);
         scene.getStylesheets().add(Objects.requireNonNull(
                 MainApp.class.getResource("app.css"),
                 "Stylesheet 'app.css' not found in resources folder"
         ).toExternalForm());
         stage.setTitle("Hello JavaFX");
         stage.setScene(scene);
-        // Add application icons (multiple sizes recommended)
-        stage.getIcons().addAll(
-                new Image(Objects.requireNonNull(MainApp.class.getResourceAsStream("icons/app-128.png")))
-        );
-
+        // Optional: app icons if you already added them
+        try {
+            stage.getIcons().addAll(
+                    new Image(Objects.requireNonNull(MainApp.class.getResourceAsStream("icons/app-32.png")))
+            );
+        } catch (Exception ignored) { }
         stage.show();
     }
 
